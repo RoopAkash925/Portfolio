@@ -32,7 +32,6 @@
     cursor: none;
   }
 
-  
   .cursor {
     width: 12px; height: 12px;
     background: var(--accent);
@@ -54,7 +53,6 @@
     opacity: 0.4;
   }
 
-
   body::before {
     content: '';
     position: fixed; inset: 0;
@@ -63,7 +61,6 @@
     z-index: 1000;
     opacity: 0.5;
   }
-
 
   nav {
     position: fixed; top: 0; left: 0; right: 0;
@@ -93,7 +90,6 @@
   }
   .nav-links a:hover { color: var(--accent); }
 
-  
   .hero {
     min-height: 100vh;
     display: flex; align-items: center;
@@ -283,7 +279,6 @@
     position: relative;
     overflow: hidden;
     transition: border-color 0.3s, transform 0.3s;
-    group: true;
   }
   .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
   .project-card:first-child { grid-column: span 2; background: linear-gradient(135deg, var(--surface) 0%, rgba(0,229,160,0.04) 100%); }
@@ -293,6 +288,40 @@
     background: radial-gradient(circle, rgba(0,229,160,0.15) 0%, transparent 70%);
     pointer-events: none;
   }
+  /* Special accent for the chat card */
+  .project-accent-purple {
+    position: absolute; top: 0; right: 0;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(123,97,255,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .project-card.chat-card:hover { border-color: var(--accent3); }
+  .project-card.chat-card .project-arrow:hover,
+  .project-card.chat-card:hover .project-arrow { background: var(--accent3); color: #fff; border-color: var(--accent3); }
+
+  /* Pulsing "In Progress" badge */
+  .badge-progress {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(123,97,255,0.12);
+    color: var(--accent3);
+    border: 1px solid rgba(123,97,255,0.3);
+    margin-left: 8px;
+    vertical-align: middle;
+    position: relative;
+    top: -2px;
+  }
+  .badge-progress::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent3);
+    animation: pulse 2s infinite;
+  }
+
   .project-num {
     font-family: 'DM Mono', monospace;
     font-size: 0.75rem;
@@ -318,6 +347,7 @@
     border: 1px solid var(--border);
   }
   .tag.highlight { background: rgba(0,229,160,0.1); color: var(--accent); border-color: rgba(0,229,160,0.2); }
+  .tag.highlight-purple { background: rgba(123,97,255,0.1); color: var(--accent3); border-color: rgba(123,97,255,0.2); }
   .project-arrow {
     position: absolute; bottom: 1.5rem; right: 1.5rem;
     width: 36px; height: 36px;
@@ -328,7 +358,25 @@
     font-size: 1rem;
     transition: all 0.2s;
   }
-  .project-card:hover .project-arrow { background: var(--accent); color: #000; border-color: var(--accent); }
+  .project-card:not(.chat-card):hover .project-arrow { background: var(--accent); color: #000; border-color: var(--accent); }
+
+  /* WebSocket feature list */
+  .ws-features {
+    display: flex; flex-direction: column; gap: 6px;
+    margin-bottom: 1.5rem;
+  }
+  .ws-feature {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .ws-feature::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--accent3);
+    flex-shrink: 0;
+  }
 
   .edu-section { background: var(--surface); }
   .timeline { position: relative; padding-left: 2rem; }
@@ -375,7 +423,6 @@
     border: 1px solid rgba(0,229,160,0.2);
   }
 
- 
   .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -425,7 +472,6 @@
   }
   .footer-accent { color: var(--accent); }
 
-
   .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal.visible { opacity: 1; transform: none; }
 
@@ -446,7 +492,6 @@
 <div class="cursor" id="cursor"></div>
 <div class="cursor-trail" id="trail"></div>
 
-
 <nav>
   <div class="nav-logo">ROOPAKASH</div>
   <ul class="nav-links">
@@ -457,7 +502,6 @@
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
-
 
 <section class="hero" id="hero">
   <div class="hero-bg"></div>
@@ -493,7 +537,7 @@
     </div>
     <div class="about-stats">
       <div class="stat-card">
-        <div class="stat-num">2+</div>
+        <div class="stat-num">3+</div>
         <div class="stat-label">Real-world projects shipped</div>
       </div>
       <div class="stat-card">
@@ -524,10 +568,10 @@
     <div class="skill-pill"><div class="skill-dot s-orange"></div><span>Java</span></div>
     <div class="skill-pill"><div class="skill-dot s-blue2"></div><span>MySQL</span></div>
     <div class="skill-pill"><div class="skill-dot s-blue"></div><span>PostgreSQL</span></div>
+    <div class="skill-pill"><div class="skill-dot s-purple"></div><span>WebSockets ✦ Learning</span></div>
     <div class="skill-pill"><div class="skill-dot s-purple"></div><span>Machine Learning ✦ Learning</span></div>
   </div>
 </section>
-
 
 <section id="projects">
   <div class="section-label">03 — Projects</div>
@@ -562,8 +606,28 @@
       <div class="project-arrow">↗</div>
     </div>
 
+    <div class="project-card chat-card">
+      <div class="project-accent-purple"></div>
+      <div class="project-num">Project 03 — In Progress <span class="badge-progress">Building</span></div>
+      <div class="project-title">Basic Chat Application 💬</div>
+      <p class="project-desc">A real-time chat web application with live messaging and user authentication. Exploring WebSockets to enable instant, bidirectional communication between users — no refresh needed.</p>
+      <div class="ws-features">
+        <div class="ws-feature">Real-time messaging via WebSockets</div>
+        <div class="ws-feature">User authentication &amp; sessions</div>
+        <div class="ws-feature">Live presence &amp; message delivery</div>
+      </div>
+      <div class="project-tags">
+        <span class="tag highlight-purple">Web App</span>
+        <span class="tag">WebSockets</span>
+        <span class="tag">Django</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">In Progress</span>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+
     <div class="project-card">
-      <div class="project-num">Project 03 — In Progress</div>
+      <div class="project-num">Project 04 — In Progress</div>
       <div class="project-title">ML Explorations 🤖</div>
       <p class="project-desc">Currently learning and experimenting with Machine Learning concepts — working on small models, datasets, and integrating ML into web apps using Python.</p>
       <div class="project-tags">
@@ -609,6 +673,7 @@
 
   </div>
 </section>
+
 <section id="contact">
   <div class="section-label">05 — Contact</div>
   <div class="contact-grid reveal">
@@ -642,14 +707,12 @@
   </div>
 </section>
 
-
 <footer>
   <span>© 2025 <span class="footer-accent">N. RoopAkash</span>. Built with passion.</span>
   <span>VIT-AP University · Amaravati, AP</span>
 </footer>
 
 <script>
-  
   const cursor = document.getElementById('cursor');
   const trail = document.getElementById('trail');
   let mx = 0, my = 0;
@@ -663,14 +726,12 @@
     trail.style.top = my - 18 + 'px';
   }, 80);
 
-
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
   }, { threshold: 0.12 });
   reveals.forEach(el => observer.observe(el));
 
-  
   document.querySelectorAll('.skill-pill').forEach(pill => {
     pill.addEventListener('mouseenter', () => pill.querySelectorAll('span').forEach(s => s.style.color = '#000'));
     pill.addEventListener('mouseleave', () => pill.querySelectorAll('span').forEach(s => s.style.color = ''));
